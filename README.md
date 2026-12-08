@@ -3,7 +3,7 @@
 
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=llaxmi&label=Profile%20views&color=0e75b6&style=flat" alt="llaxmi" /> </p>
 
-🎓 **B.E. Software Engineering**, Gandaki College of Engineering and Science (2022–2026)**
+🎓 **B.E. Software Engineering**, Gandaki College of Engineering and Science (2022–2026)
 
 💼 Founding software engineer at **SyncGTM**, building LLM-backed data enrichment on Next.js and NestJS.
 
