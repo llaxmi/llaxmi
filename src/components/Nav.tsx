@@ -1,12 +1,10 @@
-import { useReducedMotion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "react-scroll";
+import { useCallback, useRef, useState } from "react";
 import { navigation } from "../constants/data";
-import { FRAYED, flagStyles } from "./primitives/flagStyles";
+import { sectionLink } from "../lib/scroll";
+import { useActiveSection } from "../lib/useActiveSection";
 import NavOverlay from "./NavOverlay";
-import ResumeButton from "./ResumeButton";
-import ScrollProgress from "./ScrollProgress";
 
 // The string sags by this many px at its middle. The same curve places each
 // flag, so the flags hang from the string rather than floating near it.
@@ -19,105 +17,82 @@ const TILTS = [-3, 2, -1.5, 2.5, -2, 1.5];
 
 const Nav = () => {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   // The flag under the pointer. It and its neighbours flutter, as if a gust
   // caught that part of the string.
   const [gust, setGust] = useState<number | null>(null);
+  const active = useActiveSection();
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
   const handleClose = useCallback(() => {
     setOpen(false);
-    triggerRef.current?.focus();
+    triggerRef.current?.focus({ preventScroll: true });
   }, []);
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled ? "border-b border-rule bg-surface/90 backdrop-blur-sm" : "border-b border-transparent"
-        }`}
-      >
-        <div className="mx-auto flex h-[84px] max-w-shell items-center justify-between gap-6 px-gutter">
-          <Link
-            to="home"
-            href="#home"
-            smooth={!reduce}
-            duration={reduce ? 0 : 500}
-            className="cursor-pointer font-display text-step-1 font-extrabold tracking-[-0.03em] text-body [font-stretch:80%]"
-          >
+      <header data-surface="brown" className="sticky top-0 z-50 bg-surface text-body">
+        <div className="flex h-header items-center justify-between gap-6 px-gutter">
+          <a {...sectionLink("home")} aria-label="Laxmi, back to top" className="inline-flex min-h-[44px] items-center font-serif text-[2rem] leading-none tracking-[-0.02em]">
             laxmi<span className="text-accent">.</span>
-          </Link>
+          </a>
 
-          <div className="hidden items-center gap-6 md:flex">
-            <nav aria-label="Sections" className="relative flex gap-2 self-start pt-[14px] lg:gap-3">
-              <svg
-                aria-hidden
-                viewBox="0 0 100 24"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute -inset-x-3 top-[14px] h-6 w-[calc(100%+1.5rem)] text-body"
-              >
-                <path
-                  d={`M0 ${STRING_TOP} Q50 ${STRING_TOP + 4 * SAG} 100 ${STRING_TOP}`}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
+          <nav aria-label="Sections" className="relative mr-3 hidden gap-2 self-start pt-[14px] lg:flex xl:gap-3">
+            <svg
+              aria-hidden
+              viewBox="0 0 100 24"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute -inset-x-3 top-[14px] h-6 w-[calc(100%+1.5rem)]"
+            >
+              <path
+                d={`M0 ${STRING_TOP} Q50 ${STRING_TOP + 4 * SAG} 100 ${STRING_TOP}`}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
 
-              {navigation.map((item, i) => {
-                const t = (i + 0.5) / navigation.length;
-                const distance = gust === null ? Infinity : Math.abs(i - gust);
-                return (
-                  <span
-                    key={item.target}
-                    onMouseEnter={() => setGust(i)}
-                    onMouseLeave={() => setGust(null)}
-                    className={`relative ${distance <= 1 ? "animate-flutter" : ""}`}
-                    style={{
-                      marginTop: stringY(t) - 3,
-                      ["--gust" as string]: distance === 0 ? 1 : 0.45,
-                      ["--gust-delay" as string]: `${distance * 90}ms`,
-                    }}
-                  >
-                    <Link
-                      to={item.target}
-                      // The href keeps this link keyboard accessible.
-                      href={`#${item.target}`}
-                      spy
-                      smooth={!reduce}
-                      duration={reduce ? 0 : 500}
-                      offset={-84}
-                      activeClass="is-active"
-                      className={`block origin-top cursor-pointer px-3 pb-4 pt-2 text-[0.8rem] font-semibold leading-none transition-transform duration-300 ease-out hover:translate-y-0.5 [&.is-active]:translate-y-1.5 [&.is-active]:scale-110 ${flagStyles[item.flag]}`}
-                      style={{ clipPath: FRAYED, rotate: `${TILTS[i % TILTS.length]}deg` }}
-                    >
-                      {item.title}
-                    </Link>
-                  </span>
-                );
-              })}
-            </nav>
-
-            <ResumeButton />
-          </div>
-
-          <div className="flex items-center gap-4 md:hidden">
-            {/* The same string in miniature, without labels. */}
-            <span aria-hidden className="flex gap-1 border-t-[1.5px] border-body pt-0">
-              {navigation.slice(0, 5).map((item, i) => (
+            {navigation.map(({ title, target, surface }, i) => {
+              const distance = gust === null ? Infinity : Math.abs(i - gust);
+              return (
                 <span
-                  key={item.target}
-                  className={`h-5 w-4 ${flagStyles[item.flag]}`}
-                  style={{ clipPath: FRAYED, rotate: `${TILTS[i]}deg` }}
+                  key={target}
+                  onMouseEnter={() => setGust(i)}
+                  onMouseLeave={() => setGust(null)}
+                  className={`relative ${distance <= 1 ? "flutter" : ""}`}
+                  style={{
+                    marginTop: stringY((i + 0.5) / navigation.length) - 3,
+                    ["--gust" as string]: distance === 0 ? 1 : 0.45,
+                    ["--gust-delay" as string]: `${distance * 90}ms`,
+                  }}
+                >
+                  <a
+                    {...sectionLink(target)}
+                    data-surface={surface}
+                    aria-current={active === target ? "true" : undefined}
+                    className={`frayed block origin-top bg-surface px-2.5 pb-4 pt-2 text-[0.8rem] font-semibold leading-none text-body transition-transform duration-300 ease-out focus-visible:outline-offset-[-4px] xl:px-3 ${
+                      active === target ? "translate-y-1.5 scale-110" : "hover:translate-y-0.5"
+                    }`}
+                    style={{ rotate: `${TILTS[i % TILTS.length]}deg` }}
+                  >
+                    {title}
+                  </a>
+                </span>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-4 lg:hidden">
+            {/* The same string in miniature, without labels. */}
+            <span aria-hidden className="flex gap-1 border-t-[1.5px] border-body">
+              {navigation.slice(0, 6).map(({ target, surface }, i) => (
+                <span
+                  key={target}
+                  data-surface={surface}
+                  className="frayed h-5 w-4 bg-surface"
+                  style={{ rotate: `${TILTS[i]}deg` }}
                 />
               ))}
             </span>
@@ -128,14 +103,19 @@ const Nav = () => {
               onClick={() => setOpen(true)}
               aria-label="Open navigation"
               aria-expanded={open}
-              className="flex h-11 w-11 items-center justify-center text-body"
+              className="-mr-2 flex h-11 w-11 items-center justify-center"
             >
-              <Menu size={22} />
+              <Menu size={22} aria-hidden />
             </button>
           </div>
         </div>
 
-        {scrolled && <ScrollProgress />}
+        {/* How far down the page you are. */}
+        <motion.div
+          aria-hidden
+          style={{ scaleX: progress }}
+          className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent"
+        />
       </header>
 
       <NavOverlay open={open} onClose={handleClose} />

@@ -127,7 +127,7 @@ const PaletteDemo = ({ initialImage, imageAspect = "aspect-square" }: PaletteDem
           loadFile(e.dataTransfer.files[0]);
         }}
         className={`relative overflow-hidden border ${
-          dragging ? "border-2 border-dashed border-flag-blue" : "border-rule"
+          dragging ? "border-2 border-dashed border-accent" : "border-rule"
         }`}
       >
         <img
@@ -137,7 +137,7 @@ const PaletteDemo = ({ initialImage, imageAspect = "aspect-square" }: PaletteDem
           className={`${imageAspect} w-full object-cover object-top`}
         />
         {dragging && (
-          <p className="absolute inset-0 grid place-items-center bg-white/80 font-hand text-step-1 text-body">
+          <p className="absolute inset-0 grid place-items-center bg-card/90 font-serif text-subtitle text-body">
             Drop it here
           </p>
         )}
@@ -153,8 +153,8 @@ const PaletteDemo = ({ initialImage, imageAspect = "aspect-square" }: PaletteDem
                 type="button"
                 onClick={() => copy(hex)}
                 aria-label={`Copy ${hex}`}
-                className={`flex h-16 w-full items-end p-1.5 text-[0.65rem] font-semibold transition-[height] duration-200 hover:h-20 focus-visible:h-20 ${
-                  dark ? "text-white" : "text-[rgb(28_33_64)]"
+                className={`flex h-16 w-full items-end justify-center px-0.5 py-1.5 font-mono text-[0.68rem] tracking-tighter transition-[height] duration-200 hover:h-20 focus-visible:h-20 ${
+                  dark ? "text-white" : "text-[#1E1611]"
                 }`}
                 style={{ backgroundColor: hex }}
               >
@@ -169,11 +169,11 @@ const PaletteDemo = ({ initialImage, imageAspect = "aspect-square" }: PaletteDem
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="min-h-[44px] text-step--1 font-semibold text-body underline decoration-flag-yellow decoration-2 underline-offset-4"
+          className="min-h-[44px] text-[0.95rem] font-medium text-accent underline underline-offset-4"
         >
           Try your own photo
         </button>
-        <p role="status" className="font-hand text-step-0 leading-none text-accent-text">
+        <p role="status" className="font-mono text-small text-muted">
           {status || "Click a colour to copy it"}
         </p>
       </div>

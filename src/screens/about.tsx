@@ -1,64 +1,46 @@
-import SectionHeader from "../components/primitives/SectionHeader";
+import { ArrowUpRight } from "lucide-react";
+import Portrait from "../components/Portrait";
+import Panel from "../components/Panel";
+import { socialLinks } from "../constants/url";
 
 const About = () => (
-  <section id="about" aria-labelledby="about-heading" className="border-b border-rule py-20 md:py-28">
-    <div className="mx-auto grid max-w-shell grid-cols-4 gap-x-4 gap-y-8 px-gutter md:grid-cols-12">
-      <div className="col-span-4 md:col-span-12">
-        <SectionHeader id="about-heading" section="about" title="About" />
-      </div>
+  <Panel id="about" surface="paper" title="About me">
+    <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-[260px_1fr] md:items-center lg:grid-cols-[320px_1fr] lg:gap-x-20">
+      <Portrait />
 
-      <div className="col-span-4 md:col-span-7">
-        <p className="measure text-step-2 leading-snug text-body">
-          I finished my Bachelor&apos;s in Software Engineering at GCES in 2026. In my
-          final-year project I found the part I enjoyed most wasn&apos;t building the
-          pipeline. It was designing the experiment around it, and seeing how
-          little a single leaderboard number can tell you.
+      <div className="max-w-[75ch] text-[0.95rem] lg:text-[1.05rem]">
+        <h3 className="max-w-[20ch] font-serif text-subtitle">I care about the parts people don&apos;t notice.</h3>
+        <p className="mt-4">
+          I finished my Bachelor&apos;s in Software Engineering at GCES in 2026, with a CGPA of 3.63 out of 4. In my
+          final-year project, the part I enjoyed most wasn&apos;t building the pipeline. It was designing the
+          experiment around it, and seeing how little a single leaderboard number can tell you.
+        </p>
+        <p className="mt-3">
+          Alongside that, I&apos;ve spent two years shipping production software, most recently MCP features and data enrichment tools at
+          SyncGTM. It&apos;s taught me to write code other people can run, which matters for reproducible research too.
         </p>
 
-        <p className="measure mt-6 text-step-0 text-muted">
-          I&apos;m drawn to retrieval-augmented generation, evaluation methods for
-          LLM systems, and NLP over dense documents like legal text. I&apos;d like to
-          spend the next few years studying these questions properly, as a PhD
-          student or research assistant.
-        </p>
+        <div className="mt-5 border-l-2 border-accent pl-5">
+          <p className="label">Current focus</p>
+          <p className="mt-1.5">
+            I&apos;m open to research collaborations on retrieval-augmented generation, LLM evaluation, and NLP over
+            dense documents like legal text. If you&apos;re working on one of these, I&apos;d love to hear about it.
+          </p>
+        </div>
 
-        <p className="measure mt-6 text-step-0 text-muted">
-          Before that I spent two years shipping production software, most
-          recently LLM-backed data enrichment at SyncGTM. It taught me to write
-          code other people can run, which matters for reproducible research too.
-          All of my work is public on GitHub.
-        </p>
-      </div>
-
-      <aside className="col-span-4 md:col-span-4 md:col-start-9">
-        <blockquote className="-rotate-2 font-hand text-step-3 leading-tight text-flag-blue">
-          I care about the parts people don&apos;t notice.
-        </blockquote>
-
-        <dl className="mt-12 border-t border-rule">
-          {[
-            { label: "Focus", value: "RAG & LLM evaluation" },
-            { label: "Degree", value: "B.E. Software Engineering, GCES, 2022–2026" },
-            { label: "CGPA", value: "3.63 / 4.00" },
-            { label: "Experience", value: "2 years in industry, SyncGTM & Codse" },
-            { label: "Code", value: "Public at github.com/llaxmi" },
-          ].map(({ label, value }) => (
-            <div
-              key={label}
-              className="flex items-baseline justify-between gap-4 border-b border-rule py-3"
-            >
-              <dt className="text-step--1 text-muted">
+        <div className="mt-3 flex flex-wrap gap-x-7">
+          {socialLinks
+            .filter(({ label }) => label !== "Email")
+            .map(({ label, url }) => (
+              <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="link">
                 {label}
-              </dt>
-              <dd className="text-right text-step--1 font-semibold text-body">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </aside>
+                <ArrowUpRight size={16} aria-hidden />
+              </a>
+            ))}
+        </div>
+      </div>
     </div>
-  </section>
+  </Panel>
 );
 
 export default About;

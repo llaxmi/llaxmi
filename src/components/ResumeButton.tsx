@@ -18,9 +18,6 @@ const DOCUMENTS = [
   },
 ];
 
-const BUTTON =
-  "inline-flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] border-body px-4 text-step--1 font-semibold text-body transition-colors duration-200 hover:bg-body hover:text-surface";
-
 interface ResumeButtonProps {
   label?: string;
   className?: string;
@@ -30,7 +27,7 @@ interface ResumeButtonProps {
   inline?: boolean;
 }
 
-const ResumeButton = ({ label = "Download CV", className = "", align = "right", inline = false }: ResumeButtonProps) => {
+const ResumeButton = ({ label = "Download my CV", className = "", align = "right", inline = false }: ResumeButtonProps) => {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -67,7 +64,7 @@ const ResumeButton = ({ label = "Download CV", className = "", align = "right", 
     return (
       <div className={`flex flex-wrap gap-3 ${className}`}>
         {DOCUMENTS.map((doc) => (
-          <a key={doc.label} href={doc.href} download={doc.filename} className={BUTTON}>
+          <a key={doc.label} href={doc.href} download={doc.filename} className="btn">
             <Download size={14} aria-hidden />
             {doc.label}
           </a>
@@ -84,7 +81,7 @@ const ResumeButton = ({ label = "Download CV", className = "", align = "right", 
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((o) => !o)}
-        className={`${BUTTON} ${open ? "bg-body text-surface" : ""} ${className}`}
+        className={`btn ${open ? "border-accent bg-accent text-on-accent" : ""} ${className}`}
       >
         <Download size={14} aria-hidden />
         {label}
@@ -99,8 +96,8 @@ const ResumeButton = ({ label = "Download CV", className = "", align = "right", 
         <ul
           id={menuId}
           data-surface="paper"
-          className={`absolute top-full z-50 mt-2 w-64 rounded-2xl border-[1.5px] border-body bg-white p-1.5 shadow-[4px_4px_0_rgb(var(--body-rgb))] ${
-            align === "right" ? "right-0" : "left-0"
+          className={`pop absolute top-full z-50 mt-2 w-64 text-left rounded-md border border-body/50 bg-card p-1.5 text-body ${
+            align === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left"
           }`}
         >
           {DOCUMENTS.map((doc) => (
@@ -109,12 +106,12 @@ const ResumeButton = ({ label = "Download CV", className = "", align = "right", 
                 href={doc.href}
                 download={doc.filename}
                 onClick={() => setOpen(false)}
-                className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface-2 focus-visible:bg-surface-2"
+                className="flex items-start gap-3 rounded px-3 py-2.5 transition-colors hover:bg-surface"
               >
                 <Download size={16} aria-hidden className="mt-0.5 shrink-0 text-body" />
                 <span>
-                  <span className="block text-step-0 font-semibold leading-tight text-body">{doc.label}</span>
-                  <span className="block text-step--1 leading-snug text-muted">{doc.note}</span>
+                  <span className="block text-[0.95rem] font-semibold leading-tight text-body">{doc.label}</span>
+                  <span className="block text-sm leading-snug text-muted">{doc.note}</span>
                 </span>
               </a>
             </li>

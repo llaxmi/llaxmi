@@ -38,7 +38,7 @@ laxmi = {
 <table>
   <tr>
     <td width="36%" valign="top"><b>Founding Software Engineer</b><br /><sub>SyncGTM, Sydney, Australia (remote) · Feb 2025 to present</sub></td>
-    <td valign="top">First engineer; helped grow the engineering team to <b>four</b>. Built a Sync Agent that enriches data through schema-validated LLM output, and an MCP server that opens the platform to other AI tools. Next.js + NestJS.</td>
+    <td valign="top">First engineer; helped grow the engineering team to <b>four</b>. Own features end to end, from data model and API to interface. Built table views for large datasets, several data enrichment tools, and the MCP features that open the platform to other AI tools. Next.js + NestJS.</td>
   </tr>
   <tr>
     <td width="36%" valign="top"><b>Final-year Researcher, RAG & LLM Evaluation</b><br /><sub>GCES, Pokhara, Nepal · May to Aug 2026 · team of two</sub></td>
