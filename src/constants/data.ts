@@ -1,20 +1,20 @@
-import p2 from "../assets/bmi.png";
-import p6 from "../assets/gena.png";
-import p3 from "../assets/ideapulse.png";
-import p1 from "../assets/summarizer.png";
-import p5 from "../assets/tosrag.png";
-import p4 from "../assets/wander.png";
+import p2 from "../assets/bmi.webp";
+import p6 from "../assets/gena.webp";
+import p3 from "../assets/ideapulse.webp";
+import p1 from "../assets/summarizer.webp";
+import p5 from "../assets/tosrag.webp";
+import p4 from "../assets/wander.webp";
 
-import a1 from "../assets/aircanvas.png";
-import h1 from "../assets/valentine.png";
-import pa from "../assets/palette.png";
+import a1 from "../assets/aircanvas.webp";
+import h1 from "../assets/valentine.webp";
+import pa from "../assets/palette.webp";
 
-import c1 from "../assets/achievements/LUD.jpeg";
-import c2 from "../assets/achievements/cfc.jpeg";
-import c4 from "../assets/achievements/hoc.jpg";
-import ideathon from "../assets/achievements/ideathon.jpg";
-import mentor from "../assets/achievements/mentor.png";
-import sisu from "../assets/achievements/sisu.jpeg";
+import c1 from "../assets/achievements/LUD.webp";
+import c2 from "../assets/achievements/cfc.webp";
+import c4 from "../assets/achievements/hoc.webp";
+import ideathon from "../assets/achievements/ideathon.webp";
+import mentor from "../assets/achievements/mentor.webp";
+import sisu from "../assets/achievements/sisu.webp";
 
 export interface NavigationItem {
   title: string;
