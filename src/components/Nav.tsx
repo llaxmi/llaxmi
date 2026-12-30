@@ -34,7 +34,7 @@ const Nav = () => {
     <>
       <header data-surface="brown" className="sticky top-0 z-50 bg-surface text-body">
         <div className="flex h-header items-center justify-between gap-6 px-gutter">
-          <a {...sectionLink("home")} aria-label="Laxmi, back to top" className="font-serif text-[2rem] leading-none tracking-[-0.02em]">
+          <a {...sectionLink("home")} aria-label="Laxmi, back to top" className="inline-flex min-h-[44px] items-center font-serif text-[2rem] leading-none tracking-[-0.02em]">
             laxmi<span className="text-accent">.</span>
           </a>
 

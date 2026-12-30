@@ -26,13 +26,13 @@ const Lightbox = ({ item, onClose }: LightboxProps) => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-body/90 p-gutter"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-body/90 px-gutter py-[68px]"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="max-h-full w-full max-w-3xl overflow-y-auto rounded bg-surface"
           >
-            <img src={item.image} alt={`${item.title} certificate`} className="max-h-[65vh] w-full bg-card object-contain" />
+            <img src={item.image} alt={`${item.title} certificate`} className="max-h-[65vh] w-full [@media(max-height:500px)]:max-h-[40vh] bg-card object-contain" />
             <div className="border-t p-6">
               <h3 className="font-serif text-subtitle">{item.title}</h3>
               <p className="label mt-2">

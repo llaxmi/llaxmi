@@ -153,7 +153,7 @@ const PaletteDemo = ({ initialImage, imageAspect = "aspect-square" }: PaletteDem
                 type="button"
                 onClick={() => copy(hex)}
                 aria-label={`Copy ${hex}`}
-                className={`flex h-16 w-full items-end p-1.5 font-mono text-[0.68rem] transition-[height] duration-200 hover:h-20 focus-visible:h-20 ${
+                className={`flex h-16 w-full items-end justify-center px-0.5 py-1.5 font-mono text-[0.68rem] tracking-tighter transition-[height] duration-200 hover:h-20 focus-visible:h-20 ${
                   dark ? "text-white" : "text-[#1E1611]"
                 }`}
                 style={{ backgroundColor: hex }}
