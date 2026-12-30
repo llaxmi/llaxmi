@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import type { Achievement } from "../constants/data";
-import Caption from "./primitives/Caption";
+import { useDialog } from "../lib/useDialog";
 
 interface LightboxProps {
   item: Achievement | null;
@@ -11,53 +11,7 @@ interface LightboxProps {
 
 const Lightbox = ({ item, onClose }: LightboxProps) => {
   const panelRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!item) return;
-
-    const focusFirst = () => {
-      const focusables = panelRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])'
-      );
-      focusables?.[0]?.focus();
-    };
-
-    // Wait for the animated panel to mount before focusing it.
-    const raf = requestAnimationFrame(focusFirst);
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-        return;
-      }
-      if (e.key !== "Tab") return;
-
-      const focusables = panelRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])'
-      );
-      if (!focusables?.length) return;
-
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      cancelAnimationFrame(raf);
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = prev;
-    };
-  }, [item, onClose]);
+  useDialog(item !== null, panelRef, onClose);
 
   return (
     <AnimatePresence>
@@ -70,29 +24,21 @@ const Lightbox = ({ item, onClose }: LightboxProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.2 }}
           onClick={onClose}
           className="fixed inset-0 z-[70] flex items-center justify-center bg-body/90 p-gutter"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-full w-full max-w-3xl overflow-y-auto bg-surface"
+            className="max-h-full w-full max-w-3xl overflow-y-auto rounded bg-surface"
           >
-            <img
-              src={item.image}
-              alt={`${item.title} certificate`}
-              className="w-full object-contain"
-            />
-            <div className="border-t border-rule p-6">
-              <h3 className="font-display text-step-2 font-extrabold leading-none tracking-[-0.02em] [font-stretch:92%] text-body">
-                {item.title}
-              </h3>
-              <Caption as="p" className="mt-3 block">
+            <img src={item.image} alt={`${item.title} certificate`} className="max-h-[65vh] w-full bg-card object-contain" />
+            <div className="border-t p-6">
+              <h3 className="font-serif text-subtitle">{item.title}</h3>
+              <p className="label mt-2">
                 {item.issuer}, {item.date}
-              </Caption>
-              <p className="measure mt-4 text-step-0 text-muted">
-                {item.description}
               </p>
+              <p className="mt-4 max-w-[65ch]">{item.description}</p>
             </div>
           </div>
 
@@ -100,9 +46,9 @@ const Lightbox = ({ item, onClose }: LightboxProps) => {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="fixed right-gutter top-gutter flex h-11 w-11 items-center justify-center text-surface"
+            className="fixed right-4 top-4 flex h-11 w-11 items-center justify-center rounded-md bg-surface text-body"
           >
-            <X size={24} />
+            <X size={22} aria-hidden />
           </button>
         </motion.div>
       )}

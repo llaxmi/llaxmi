@@ -2,6 +2,7 @@ import p2 from "../assets/bmi.png";
 import p6 from "../assets/gena.png";
 import p3 from "../assets/ideapulse.png";
 import p1 from "../assets/summarizer.png";
+import p5 from "../assets/tosrag.png";
 import p4 from "../assets/wander.png";
 
 import a1 from "../assets/aircanvas.png";
@@ -15,13 +16,21 @@ import ideathon from "../assets/achievements/ideathon.jpg";
 import mentor from "../assets/achievements/mentor.png";
 import sisu from "../assets/achievements/sisu.jpeg";
 
-// The five prayer-flag colors, in their traditional order.
-export type FlagColor = "blue" | "white" | "red" | "green" | "yellow";
-
 export interface NavigationItem {
   title: string;
   target: string;
-  flag: FlagColor;
+  // The flag's colour, matching the section it opens.
+  surface: string;
+}
+
+export interface Job {
+  company: string;
+  role: string;
+  period: string;
+  place: string;
+  points: string[];
+  // Named pieces of work, for a job with several.
+  highlights?: { title: string; detail: string }[];
 }
 
 export interface Project {
@@ -32,6 +41,8 @@ export interface Project {
   githubLink: string;
   date: string;
   image: string;
+  // Which part of the screenshot to keep when it is cropped; the top by default.
+  crop?: string;
   // A working version shown in place of the screenshot.
   demo?: "palette";
 }
@@ -51,109 +62,87 @@ export interface Achievement {
   description: string;
 }
 
-export interface ResearchInterest {
-  title: string;
-  detail: string;
-}
-
-export interface ResearchFinding {
-  // The number that carries the finding, set large.
-  figure: string;
-  label: string;
-  detail: string;
-}
-
 export interface ResearchProject {
   title: string;
-  context: string;
   question: string;
   method: string;
-  findings: ResearchFinding[];
-  caveat: string;
-  methods: string[];
   githubLink: string;
 }
 
 export const navigation: NavigationItem[] = [
-  { title: "About", target: "about", flag: "blue" },
-  { title: "Research", target: "research", flag: "white" },
-  { title: "Work", target: "work", flag: "red" },
-  { title: "Skills", target: "skills", flag: "green" },
-  { title: "Playground", target: "playground", flag: "yellow" },
-  { title: "Achievements", target: "achievements", flag: "blue" },
-  { title: "Contact", target: "contact", flag: "white" },
+  { title: "About", target: "about", surface: "paper" },
+  { title: "Work", target: "work", surface: "gold" },
+  { title: "Research", target: "research", surface: "blue" },
+  { title: "Experience", target: "experience", surface: "paper" },
+  { title: "Skills", target: "skills", surface: "green" },
+  { title: "Playground", target: "playground", surface: "red" },
+  { title: "Achievements", target: "achievements", surface: "paper" },
+  { title: "Contact", target: "contact", surface: "ink" },
 ];
 
-export const researchInterests: ResearchInterest[] = [
+export const jobs: Job[] = [
   {
-    title: "Evaluating LLM systems",
-    detail:
-      "How to measure what a pipeline actually does, and how much a result can be trusted once you account for the size of the test set.",
+    company: "SyncGTM",
+    role: "Founding Software Engineer",
+    period: "Feb 2025 \u2013 Present",
+    place: "Sydney, Australia (remote)",
+    points: [
+      "First engineer at an early-stage startup, where I helped grow the engineering team to four. I work across the whole product, on a Next.js and NestJS platform.",
+    ],
+    highlights: [
+      {
+        title: "End-to-end features",
+        detail:
+          "I take features from the data model and API through to the interface, working directly with designers and backend engineers.",
+      },
+      {
+        title: "Table features",
+        detail:
+          "Table views for large datasets, built with TanStack Table, on a data layer where edits show up right away.",
+      },
+      {
+        title: "Data enrichment tools",
+        detail:
+          "Several of the platform\u2019s enrichment tools, connected to outside APIs. Rate limits and retries are handled, so jobs don\u2019t drop data when a provider fails.",
+      },
+      {
+        title: "MCP features",
+        detail:
+          "Including a server that lets other AI tools use what the platform can do.",
+      },
+    ],
   },
   {
-    title: "Retrieval-augmented generation",
-    detail:
-      "Which design choices change the answers, and why good retrieval scores don't always mean good answers.",
-  },
-  {
-    title: "NLP for legal and dense text",
-    detail:
-      "Question answering over documents where a missed clause or an invented one has real consequences.",
+    company: "Codse Tech",
+    role: "Junior Developer",
+    period: "Jan 2024 \u2013 Sep 2024",
+    place: "Pokhara, Nepal",
+    points: [
+      "Built React and TypeScript interfaces on top of REST APIs, and contributed features and fixes to Animata, an open-source project.",
+    ],
   },
 ];
 
 export const research: ResearchProject = {
   title: "Does pipeline design matter for legal question answering?",
-  context: "Final-year research project \u00b7 GCES \u00b7 2026",
   question:
     "When a RAG system answers questions about Terms of Service, what changes the answer more: how the document is chunked, or which model writes the reply?",
   method:
-    "Two frozen documents (the GitHub and Netflix terms) and 30 hand-written questions with annotated gold clauses. Phase 1 swept 15 chunking configurations (5 strategies \u00d7 3 sizes) with the generator held fixed. Phase 2 compared a local Llama 3.1 8B with Claude Opus under the winning setup. Answers were scored for truthfulness by an LLM judge that I checked against human labels.",
-  findings: [
-    {
-      figure: "0.50 \u2192 0.90",
-      label: "from chunking alone",
-      detail:
-        "Changing only how the document was split moved mean truthfulness from 0.50 to 0.90.",
-    },
-    {
-      figure: "0.98",
-      label: "recall isn\u2019t enough",
-      detail:
-        "Four configurations retrieved about 98% of the gold text, yet their answer quality ranged from 0.60 to 0.90.",
-    },
-    {
-      figure: "0.93 vs 0.60",
-      label: "Opus vs Llama",
-      detail:
-        "The whole gap came from questions that need several clauses combined. On simple lookups, both models were perfect.",
-    },
-    {
-      figure: "\u03ba = 0.92",
-      label: "judge agreement",
-      detail:
-        "The LLM judge agreed with human annotators as closely as the two humans agreed with each other.",
-    },
-  ],
-  caveat:
-    "None of these gaps survive significance testing. With 20\u201330 questions, most comparisons rest on the handful where the configurations differ. The bottleneck was the size of the question set, not the pipeline, and that is the question I\u2019d most like to take further.",
-  methods: [
-    "RAG",
-    "LLM-as-judge",
-    "Cohen\u2019s \u03ba",
-    "Wilcoxon + Holm",
-    "BCa bootstrap",
-    "pgvector",
-    "Python (SciPy, statsmodels)",
-    "TypeScript",
-  ],
+    "With Sudha Paudel, I tested 15 ways of splitting the GitHub and Netflix terms, then compared a local Llama 3.1 8B with Claude Opus, using 30 hand-written questions scored by an LLM judge.",
   githubLink: "https://github.com/llaxmi/tos-rag",
 };
 
-export const flagFor = (target: string): FlagColor =>
-  navigation.find((item) => item.target === target)?.flag ?? "blue";
-
 export const projects: Project[] = [
+  {
+    title: "ToS RAG",
+    tagline: "Ask the fine print, get the exact clause.",
+    description:
+      "ToS RAG answers questions about the GitHub and Netflix terms, citing the clause behind each claim. It is the demo of my final-year research, built with Sudha Paudel.",
+    technologies: "TypeScript, Hono, PostgreSQL, pgvector, Ollama, Claude API, Python",
+    githubLink: "https://github.com/llaxmi/tos-rag",
+    date: "Aug 2026",
+    image: p5,
+  },
   {
     title: "GENA",
     tagline: "Turns your study notes into quizzes.",
@@ -163,12 +152,13 @@ export const projects: Project[] = [
     githubLink: "https://github.com/llaxmi/GENA",
     date: "Nov 2025",
     image: p6,
+    crop: "object-left",
   },
   {
     title: "Summarizer",
     tagline: "Long documents in, short summaries out.",
     description:
-      "The File Summarizer is a web-app, simplifies document analysis by generating concise summaries, leveraging OpenAI's model and LangChain.",
+      "A web app that turns long files into concise summaries, using OpenAI's models and LangChain.",
     technologies: "Next.js, OpenAI, LangChain, Tailwind CSS",
     githubLink: "https://github.com/llaxmi/summarizer",
     date: "Jan 2025",

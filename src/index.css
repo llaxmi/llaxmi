@@ -6,82 +6,108 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: var(--header);
   }
 
   body {
-    /* Deliberately plain CSS rather than `@apply bg-surface text-body`.
-       @apply resolves against tailwind.config.ts at compile time, so a dev
-       server started before a config change holds the stale config in memory
-       and hard-errors with "The `bg-surface` class does not exist" until it is
-       restarted. Reading the custom properties directly has no such coupling —
-       and it matches how ::selection and :focus-visible below already work. */
-    background-color: var(--surface);
-    color: var(--body);
+    /* Plain CSS, so a dev server holding an old Tailwind config can't break it. */
+    background-color: rgb(var(--surface-rgb));
+    color: rgb(var(--body-rgb));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
-    font-size: var(--step-0);
+    font-family: "DM Sans", system-ui, sans-serif;
     line-height: 1.65;
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--selection-ink);
+    background: rgb(var(--accent-rgb));
+    color: rgb(var(--surface-rgb));
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-text);
+    outline: 2px solid rgb(var(--accent-rgb));
     outline-offset: 3px;
   }
 
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--surface-2);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--muted);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--body);
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
       transition-duration: 0.01ms !important;
     }
   }
 }
 
-@layer utilities {
-  .measure {
-    max-width: var(--measure);
+@layer components {
+  .label {
+    @apply font-mono text-small uppercase text-accent;
   }
 
-  @keyframes marquee {
+  .btn {
+    @apply inline-flex min-h-[44px] items-center gap-2 rounded-md border border-body/50 px-4 text-[0.9rem] font-medium text-body transition-[color,background-color,border-color,transform] duration-150 hover:border-accent hover:bg-accent hover:text-on-accent active:scale-[0.97];
+  }
+
+  .link {
+    @apply inline-flex min-h-[44px] items-center gap-2 text-[0.95rem] font-medium text-accent underline-offset-4 hover:underline;
+  }
+
+  /* First-load entrance. --rise and --delay shrink as things matter less. */
+  .enter {
+    animation: enter 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  @keyframes enter {
     from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(calc(-100% - var(--gap, 1rem)));
+      opacity: 0;
+      transform: translateY(var(--rise, 14px));
     }
   }
 
-  .animate-marquee {
-    animation: marquee var(--duration, 40s) linear infinite;
+  /* A menu opening from the button above it. */
+  .pop {
+    animation: pop 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  /* Two columns, name on the left and detail on the right. */
+  .split {
+    @apply grid grid-cols-1 gap-x-16 gap-y-6 lg:grid-cols-2;
+  }
+
+  /* A sheet of colour whose rounded top covers the bottom of the sheet before. */
+  .panel {
+    @apply relative -mt-6 rounded-t-3xl bg-surface px-gutter pb-24 pt-16 text-body lg:-mt-10 lg:rounded-t-[2.5rem] lg:pb-36 lg:pt-24;
+  }
+
+  /* Headline lines coming up from behind an edge. */
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(110%);
+    }
+  }
+
+  /* A frayed bottom edge, like cloth that has been out in the wind. */
+  .frayed {
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 80% 90%, 66% 100%, 52% 91%, 38% 100%, 24% 90%, 10% 100%, 0 90%);
   }
 
   /* A gust of wind: the cloth swings from its top edge and settles. --gust
      scales the swing, so flags further from the gust move less. */
+  .flutter {
+    transform-origin: top center;
+    animation: flutter 0.9s ease-out var(--gust-delay, 0s) both;
+  }
   @keyframes flutter {
     0%,
     100% {
@@ -101,16 +127,10 @@
     }
   }
 
-  .animate-flutter {
-    transform-origin: top center;
-    animation: flutter 0.9s ease-out var(--gust-delay, 0s) both;
+  .no-scrollbar {
+    scrollbar-width: none;
   }
-
-  .hover-flutter {
-    transform-origin: top center;
-  }
-  .hover-flutter:hover,
-  .group:hover .hover-flutter {
-    animation: flutter 0.9s ease-out both;
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

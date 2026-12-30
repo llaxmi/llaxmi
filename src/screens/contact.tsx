@@ -1,35 +1,31 @@
-import SectionHeader from "../components/primitives/SectionHeader";
-import RevealText from "../components/primitives/RevealText";
-import SocialLinks from "../components/SocialLinks";
-import { EMAIL } from "../constants/url";
+import { ArrowUpRight } from "lucide-react";
+import Panel from "../components/Panel";
+import ResumeButton from "../components/ResumeButton";
+import { EMAIL, socialLinks } from "../constants/url";
 
 const Contact = () => (
-  <section
-    id="contact"
-    aria-labelledby="contact-heading"
-    data-surface="ink"
-    className="bg-surface py-10 text-body md:py-18"
-  >
-    <div className="mx-auto max-w-shell px-gutter">
-      <SectionHeader id="contact-heading" section="contact" title="Contact" />
-
-      <RevealText
-        as="p"
-        lines={["Let's talk."]}
-        className="font-display text-display font-extrabold leading-[0.82] tracking-[-0.02em] text-body [font-stretch:75%]"
-      />
-
-      <a
-        href={`mailto:${EMAIL}`}
-        className="group mt-4 inline-block break-all font-display text-step-2 font-bold text-body"
-      >
-        {EMAIL}
-        <span className="mt-1 block h-[3px] w-full origin-left scale-x-75 bg-flag-yellow transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100" />
-      </a>
-
-      <SocialLinks className="mt-14" />
+  <Panel id="contact" surface="brown" title={"Let's find out\nwhat holds up."}>
+    <p className="max-w-[48ch] text-[1.05rem] text-muted">
+      Working on retrieval-augmented generation or LLM evaluation? I&apos;m open to research collaborations.
+    </p>
+    <a
+      href={`mailto:${EMAIL}`}
+      className="mt-10 inline-block font-serif text-[clamp(2.1rem,7vw,6.5rem)] leading-none tracking-[-0.02em] text-accent decoration-2 underline-offset-[0.12em] hover:underline"
+    >
+      {EMAIL}
+    </a>
+    <div className="mt-8 flex flex-wrap gap-x-8">
+      {socialLinks
+        .filter(({ label }) => label !== "Email")
+        .map(({ label, url }) => (
+          <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="link">
+            {label}
+            <ArrowUpRight size={16} aria-hidden />
+          </a>
+        ))}
     </div>
-  </section>
+    <ResumeButton inline className="mt-6" />
+  </Panel>
 );
 
 export default Contact;

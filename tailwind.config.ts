@@ -1,51 +1,37 @@
+const token = (name: string) => `rgb(var(--${name}-rgb) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  // Touch screens fire a false hover on tap; keep hover effects for real pointers.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       // RGB values support opacity modifiers and change with the active surface.
       colors: {
-        surface: "rgb(var(--surface-rgb) / <alpha-value>)",
-        "surface-2": "rgb(var(--surface-2-rgb) / <alpha-value>)",
-        rule: "rgb(var(--rule-rgb) / <alpha-value>)",
-        body: "rgb(var(--body-rgb) / <alpha-value>)",
-        muted: "rgb(var(--muted-rgb) / <alpha-value>)",
-        "accent-text": "rgb(var(--accent-text-rgb) / <alpha-value>)",
-        accent: "rgb(var(--accent-rgb) / <alpha-value>)",
-        flag: {
-          blue: "rgb(var(--flag-blue-rgb) / <alpha-value>)",
-          white: "rgb(var(--flag-white-rgb) / <alpha-value>)",
-          red: "rgb(var(--flag-red-rgb) / <alpha-value>)",
-          green: "rgb(var(--flag-green-rgb) / <alpha-value>)",
-          yellow: "rgb(var(--flag-yellow-rgb) / <alpha-value>)",
-        },
+        surface: token("surface"),
+        card: token("card"),
+        rule: token("rule"),
+        body: token("body"),
+        muted: token("muted"),
+        accent: token("accent"),
+        "on-accent": token("on-accent"),
       },
       fontFamily: {
-        // Display type for headings; a hyperlegible face for everything you read.
-        sans: ['"Atkinson Hyperlegible Next"', "system-ui", "sans-serif"],
-        display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
-        hand: ["Kalam", "cursive"],
-        deva: ['"Tiro Devanagari Hindi"', "serif"],
+        sans: ['"DM Sans"', "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
+        mono: ['"DM Mono"', "ui-monospace", "monospace"],
       },
       fontSize: {
-        "step--1": "var(--step--1)",
-        "step-0": "var(--step-0)",
-        "step-1": "var(--step-1)",
-        "step-2": "var(--step-2)",
-        "step-3": "var(--step-3)",
-        "step-4": "var(--step-4)",
-        "step-5": "var(--step-5)",
-        display: "var(--display)",
+        hero: ["clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem)", { lineHeight: "1", letterSpacing: "-0.02em" }],
+        poster: ["clamp(2.3rem, 13.5vw, 5rem)", { lineHeight: "0.95", letterSpacing: "-0.025em" }],
+        "poster-wide": ["clamp(3.2rem, min(7.2vw, 13.5svh), 8.5rem)", { lineHeight: "0.96", letterSpacing: "-0.025em" }],
+        title: ["clamp(2.75rem, 1.7rem + 4vw, 5.5rem)", { lineHeight: "1.03", letterSpacing: "-0.02em" }],
+        subtitle: ["clamp(1.9rem, 1.6rem + 1vw, 2.5rem)", { lineHeight: "1.06", letterSpacing: "-0.015em" }],
+        small: ["0.75rem", { lineHeight: "1.4", letterSpacing: "0.02em" }],
       },
-      borderColor: {
-        DEFAULT: "rgb(var(--rule-rgb) / <alpha-value>)",
-      },
-      maxWidth: {
-        shell: "1400px",
-      },
-      spacing: {
-        gutter: "var(--gutter)",
-      },
+      borderColor: { DEFAULT: token("rule") },
+      spacing: { gutter: "var(--gutter)", header: "var(--header)" },
     },
   },
   plugins: [],
